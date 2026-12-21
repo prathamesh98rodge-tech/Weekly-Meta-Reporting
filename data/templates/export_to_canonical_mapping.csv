@@ -24,32 +24,32 @@ fact_Campaign_Daily,Campaign_Daily,result_type,text,to confirm,no,,no_sample,
 fact_Campaign_Daily,Campaign_Daily,cost_per_result,decimal,to confirm,no,,no_sample,Recompute; only comparable within one result_type
 fact_Campaign_Daily,Campaign_Daily,reporting_currency,text,to confirm,no,,no_sample,Validate against pReportingCurrency
 fact_Campaign_Daily,Campaign_Daily,account_id,text,yes,no,,no_sample,Validate against pAccountId
-fact_AdSet_Daily,AdSet_Daily,report_date,date,yes,yes,,no_sample,
-fact_AdSet_Daily,AdSet_Daily,campaign_id,text,yes,no,,no_sample,
-fact_AdSet_Daily,AdSet_Daily,campaign_name,text,to confirm,no,,no_sample,
-fact_AdSet_Daily,AdSet_Daily,adset_id,text,yes,yes,,no_sample,
-fact_AdSet_Daily,AdSet_Daily,adset_name,text,to confirm,no,,no_sample,
-fact_AdSet_Daily,AdSet_Daily,optimization_goal,text,to confirm,no,,no_sample,
-fact_AdSet_Daily,AdSet_Daily,billing_event,text,to confirm,no,,no_sample,
+fact_AdSet_Daily,AdSet_Daily,report_date,date,yes,yes,Reporting starts,confirmed,
+fact_AdSet_Daily,AdSet_Daily,campaign_id,text,yes,no,Campaign ID,confirmed,
+fact_AdSet_Daily,AdSet_Daily,campaign_name,text,to confirm,no,Campaign name,confirmed,
+fact_AdSet_Daily,AdSet_Daily,adset_id,text,yes,yes,Ad set ID,confirmed,
+fact_AdSet_Daily,AdSet_Daily,adset_name,text,to confirm,no,Ad set name,confirmed,
+fact_AdSet_Daily,AdSet_Daily,optimization_goal,text,to confirm,no,,not_in_export,
+fact_AdSet_Daily,AdSet_Daily,billing_event,text,to confirm,no,,not_in_export,
 fact_AdSet_Daily,AdSet_Daily,adset_status,text,to confirm,no,,no_sample,
-fact_AdSet_Daily,AdSet_Daily,delivery_status,text,to confirm,no,,no_sample,
-fact_AdSet_Daily,AdSet_Daily,daily_budget,decimal,to confirm,no,,no_sample,
-fact_AdSet_Daily,AdSet_Daily,lifetime_budget,decimal,to confirm,no,,no_sample,
-fact_AdSet_Daily,AdSet_Daily,amount_spent,decimal,yes,no,,no_sample,
-fact_AdSet_Daily,AdSet_Daily,impressions,whole number (nullable),to confirm,no,,no_sample,
-fact_AdSet_Daily,AdSet_Daily,reach,whole number (nullable),to confirm,no,,no_sample,NON-ADDITIVE: never sum across dates/entities
-fact_AdSet_Daily,AdSet_Daily,frequency,decimal,to confirm,no,,no_sample,NON-ADDITIVE: recompute impressions/reach at matching scope
-fact_AdSet_Daily,AdSet_Daily,link_clicks,whole number (nullable),to confirm,no,,no_sample,
-fact_AdSet_Daily,AdSet_Daily,outbound_clicks,whole number (nullable),to confirm,no,,no_sample,
-fact_AdSet_Daily,AdSet_Daily,landing_page_views,whole number (nullable),to confirm,no,,no_sample,
-fact_AdSet_Daily,AdSet_Daily,link_ctr,decimal,to confirm,no,,no_sample,Recompute from link_clicks/impressions; do not average
-fact_AdSet_Daily,AdSet_Daily,link_cpc,decimal,to confirm,no,,no_sample,Recompute from spend/link_clicks
-fact_AdSet_Daily,AdSet_Daily,cpm,decimal,to confirm,no,,no_sample,Recompute from spend*1000/impressions
-fact_AdSet_Daily,AdSet_Daily,results,whole number (nullable),to confirm,no,,no_sample,Meta-defined; meaning depends on result_type/objective
-fact_AdSet_Daily,AdSet_Daily,result_type,text,to confirm,no,,no_sample,
-fact_AdSet_Daily,AdSet_Daily,cost_per_result,decimal,to confirm,no,,no_sample,Recompute; only comparable within one result_type
-fact_AdSet_Daily,AdSet_Daily,reporting_currency,text,to confirm,no,,no_sample,Validate against pReportingCurrency
-fact_AdSet_Daily,AdSet_Daily,account_id,text,yes,no,,no_sample,Validate against pAccountId
+fact_AdSet_Daily,AdSet_Daily,delivery_status,text,to confirm,no,Ad set delivery,confirmed,"Values: active, inactive, not_delivering, completed"
+fact_AdSet_Daily,AdSet_Daily,daily_budget,decimal,to confirm,no,Ad set budget (+ 'Ad set budget type'=Daily),confirmed,Single 'Ad set budget' column + type column; split in Power Query
+fact_AdSet_Daily,AdSet_Daily,lifetime_budget,decimal,to confirm,no,Ad set budget (+ 'Ad set budget type'=Lifetime),confirmed,Single 'Ad set budget' column + type column; split in Power Query
+fact_AdSet_Daily,AdSet_Daily,amount_spent,decimal,yes,no,Amount spent (INR),confirmed,
+fact_AdSet_Daily,AdSet_Daily,impressions,whole number (nullable),to confirm,no,Impressions,confirmed,
+fact_AdSet_Daily,AdSet_Daily,reach,whole number (nullable),to confirm,no,Reach,confirmed,NON-ADDITIVE: never sum across dates/entities
+fact_AdSet_Daily,AdSet_Daily,frequency,decimal,to confirm,no,Frequency,confirmed,NON-ADDITIVE: recompute impressions/reach at matching scope
+fact_AdSet_Daily,AdSet_Daily,link_clicks,whole number (nullable),to confirm,no,Link clicks,confirmed,
+fact_AdSet_Daily,AdSet_Daily,outbound_clicks,whole number (nullable),to confirm,no,,not_in_export,
+fact_AdSet_Daily,AdSet_Daily,landing_page_views,whole number (nullable),to confirm,no,Landing page views,confirmed,
+fact_AdSet_Daily,AdSet_Daily,link_ctr,decimal,to confirm,no,CTR (link click-through rate),confirmed,Recompute from link_clicks/impressions; do not average
+fact_AdSet_Daily,AdSet_Daily,link_cpc,decimal,to confirm,no,CPC (cost per link click) (INR),confirmed,Recompute from spend/link_clicks
+fact_AdSet_Daily,AdSet_Daily,cpm,decimal,to confirm,no,"CPM (cost per 1,000 impressions) (INR)",confirmed,Recompute from spend*1000/impressions
+fact_AdSet_Daily,AdSet_Daily,results,whole number (nullable),to confirm,no,Results,confirmed,Meta-defined; meaning depends on result_type/objective
+fact_AdSet_Daily,AdSet_Daily,result_type,text,to confirm,no,Result indicator,confirmed,
+fact_AdSet_Daily,AdSet_Daily,cost_per_result,decimal,to confirm,no,Cost per results,confirmed,Recompute; only comparable within one result_type
+fact_AdSet_Daily,AdSet_Daily,reporting_currency,text,to confirm,no,(parsed from header),derived,Validate against pReportingCurrency
+fact_AdSet_Daily,AdSet_Daily,account_id,text,yes,no,,not_in_export,Validate against pAccountId
 fact_Ad_Daily,Ad_Daily,report_date,date,yes,yes,Reporting starts,confirmed,'Reporting ends' always equals starts (daily grain confirmed); validate then drop
 fact_Ad_Daily,Ad_Daily,campaign_id,text,yes,no,Campaign ID,confirmed,
 fact_Ad_Daily,Ad_Daily,campaign_name,text,to confirm,no,Campaign name,confirmed,
