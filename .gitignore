@@ -1,0 +1,16 @@
+# Private source data
+data/raw/
+META_ADS_ANALYTICS/
+data/real_exports/
+
+# Local configuration / secrets
+.env
+*.secret
+local.settings.json
+
+# Temporary / generated files
+*.tmp
+*.bak
+~$*
+.DS_Store
+Thumbs.db
