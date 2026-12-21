@@ -1,139 +1,207 @@
 fact_table,export_folder,canonical_field,data_type,required,natural_key_part,meta_export_label,availability,notes
-fact_Campaign_Daily,Campaign_Daily,report_date,date,yes,yes,,pending_validation,
-fact_Campaign_Daily,Campaign_Daily,campaign_id,text,yes,yes,,pending_validation,
-fact_Campaign_Daily,Campaign_Daily,campaign_name,text,to confirm,no,,pending_validation,
-fact_Campaign_Daily,Campaign_Daily,objective,text,to confirm,no,,pending_validation,
-fact_Campaign_Daily,Campaign_Daily,buying_type,text,to confirm,no,,pending_validation,
-fact_Campaign_Daily,Campaign_Daily,campaign_status,text,to confirm,no,,pending_validation,
-fact_Campaign_Daily,Campaign_Daily,delivery_status,text,to confirm,no,,pending_validation,
-fact_Campaign_Daily,Campaign_Daily,daily_budget,decimal,to confirm,no,,pending_validation,
-fact_Campaign_Daily,Campaign_Daily,lifetime_budget,decimal,to confirm,no,,pending_validation,
-fact_Campaign_Daily,Campaign_Daily,amount_spent,decimal,yes,no,,pending_validation,
-fact_Campaign_Daily,Campaign_Daily,impressions,whole number (nullable),to confirm,no,,pending_validation,
-fact_Campaign_Daily,Campaign_Daily,reach,whole number (nullable),to confirm,no,,pending_validation,NON-ADDITIVE: never sum across dates/entities
-fact_Campaign_Daily,Campaign_Daily,frequency,decimal,to confirm,no,,pending_validation,NON-ADDITIVE: recompute impressions/reach at matching scope
-fact_Campaign_Daily,Campaign_Daily,clicks_all,whole number (nullable),to confirm,no,,pending_validation,
-fact_Campaign_Daily,Campaign_Daily,link_clicks,whole number (nullable),to confirm,no,,pending_validation,
-fact_Campaign_Daily,Campaign_Daily,outbound_clicks,whole number (nullable),to confirm,no,,pending_validation,
-fact_Campaign_Daily,Campaign_Daily,landing_page_views,whole number (nullable),to confirm,no,,pending_validation,
-fact_Campaign_Daily,Campaign_Daily,link_ctr,decimal,to confirm,no,,pending_validation,Recompute from link_clicks/impressions; do not average
-fact_Campaign_Daily,Campaign_Daily,link_cpc,decimal,to confirm,no,,pending_validation,Recompute from spend/link_clicks
-fact_Campaign_Daily,Campaign_Daily,cpm,decimal,to confirm,no,,pending_validation,Recompute from spend*1000/impressions
-fact_Campaign_Daily,Campaign_Daily,results,whole number (nullable),to confirm,no,,pending_validation,Meta-defined; meaning depends on result_type/objective
-fact_Campaign_Daily,Campaign_Daily,result_type,text,to confirm,no,,pending_validation,
-fact_Campaign_Daily,Campaign_Daily,cost_per_result,decimal,to confirm,no,,pending_validation,Recompute; only comparable within one result_type
-fact_Campaign_Daily,Campaign_Daily,reporting_currency,text,to confirm,no,,pending_validation,Validate against pReportingCurrency
-fact_Campaign_Daily,Campaign_Daily,account_id,text,yes,no,,pending_validation,Validate against pAccountId
-fact_AdSet_Daily,AdSet_Daily,report_date,date,yes,yes,,pending_validation,
-fact_AdSet_Daily,AdSet_Daily,campaign_id,text,yes,no,,pending_validation,
-fact_AdSet_Daily,AdSet_Daily,campaign_name,text,to confirm,no,,pending_validation,
-fact_AdSet_Daily,AdSet_Daily,adset_id,text,yes,yes,,pending_validation,
-fact_AdSet_Daily,AdSet_Daily,adset_name,text,to confirm,no,,pending_validation,
-fact_AdSet_Daily,AdSet_Daily,optimization_goal,text,to confirm,no,,pending_validation,
-fact_AdSet_Daily,AdSet_Daily,billing_event,text,to confirm,no,,pending_validation,
-fact_AdSet_Daily,AdSet_Daily,adset_status,text,to confirm,no,,pending_validation,
-fact_AdSet_Daily,AdSet_Daily,delivery_status,text,to confirm,no,,pending_validation,
-fact_AdSet_Daily,AdSet_Daily,daily_budget,decimal,to confirm,no,,pending_validation,
-fact_AdSet_Daily,AdSet_Daily,lifetime_budget,decimal,to confirm,no,,pending_validation,
-fact_AdSet_Daily,AdSet_Daily,amount_spent,decimal,yes,no,,pending_validation,
-fact_AdSet_Daily,AdSet_Daily,impressions,whole number (nullable),to confirm,no,,pending_validation,
-fact_AdSet_Daily,AdSet_Daily,reach,whole number (nullable),to confirm,no,,pending_validation,NON-ADDITIVE: never sum across dates/entities
-fact_AdSet_Daily,AdSet_Daily,frequency,decimal,to confirm,no,,pending_validation,NON-ADDITIVE: recompute impressions/reach at matching scope
-fact_AdSet_Daily,AdSet_Daily,link_clicks,whole number (nullable),to confirm,no,,pending_validation,
-fact_AdSet_Daily,AdSet_Daily,outbound_clicks,whole number (nullable),to confirm,no,,pending_validation,
-fact_AdSet_Daily,AdSet_Daily,landing_page_views,whole number (nullable),to confirm,no,,pending_validation,
-fact_AdSet_Daily,AdSet_Daily,link_ctr,decimal,to confirm,no,,pending_validation,Recompute from link_clicks/impressions; do not average
-fact_AdSet_Daily,AdSet_Daily,link_cpc,decimal,to confirm,no,,pending_validation,Recompute from spend/link_clicks
-fact_AdSet_Daily,AdSet_Daily,cpm,decimal,to confirm,no,,pending_validation,Recompute from spend*1000/impressions
-fact_AdSet_Daily,AdSet_Daily,results,whole number (nullable),to confirm,no,,pending_validation,Meta-defined; meaning depends on result_type/objective
-fact_AdSet_Daily,AdSet_Daily,result_type,text,to confirm,no,,pending_validation,
-fact_AdSet_Daily,AdSet_Daily,cost_per_result,decimal,to confirm,no,,pending_validation,Recompute; only comparable within one result_type
-fact_AdSet_Daily,AdSet_Daily,reporting_currency,text,to confirm,no,,pending_validation,Validate against pReportingCurrency
-fact_AdSet_Daily,AdSet_Daily,account_id,text,yes,no,,pending_validation,Validate against pAccountId
-fact_Ad_Daily,Ad_Daily,report_date,date,yes,yes,,pending_validation,
-fact_Ad_Daily,Ad_Daily,campaign_id,text,yes,no,,pending_validation,
-fact_Ad_Daily,Ad_Daily,campaign_name,text,to confirm,no,,pending_validation,
-fact_Ad_Daily,Ad_Daily,adset_id,text,yes,no,,pending_validation,
-fact_Ad_Daily,Ad_Daily,adset_name,text,to confirm,no,,pending_validation,
-fact_Ad_Daily,Ad_Daily,ad_id,text,yes,yes,,pending_validation,
-fact_Ad_Daily,Ad_Daily,ad_name,text,to confirm,no,,pending_validation,
-fact_Ad_Daily,Ad_Daily,creative_id,text,to confirm,no,,pending_validation,May not be exposed; fallback = manual map in Ad_Master
-fact_Ad_Daily,Ad_Daily,ad_status,text,to confirm,no,,pending_validation,
-fact_Ad_Daily,Ad_Daily,delivery_status,text,to confirm,no,,pending_validation,
-fact_Ad_Daily,Ad_Daily,amount_spent,decimal,yes,no,,pending_validation,
-fact_Ad_Daily,Ad_Daily,impressions,whole number (nullable),to confirm,no,,pending_validation,
-fact_Ad_Daily,Ad_Daily,reach,whole number (nullable),to confirm,no,,pending_validation,NON-ADDITIVE: never sum across dates/entities
-fact_Ad_Daily,Ad_Daily,frequency,decimal,to confirm,no,,pending_validation,NON-ADDITIVE: recompute impressions/reach at matching scope
-fact_Ad_Daily,Ad_Daily,clicks_all,whole number (nullable),to confirm,no,,pending_validation,
-fact_Ad_Daily,Ad_Daily,link_clicks,whole number (nullable),to confirm,no,,pending_validation,
-fact_Ad_Daily,Ad_Daily,outbound_clicks,whole number (nullable),to confirm,no,,pending_validation,
-fact_Ad_Daily,Ad_Daily,landing_page_views,whole number (nullable),to confirm,no,,pending_validation,
-fact_Ad_Daily,Ad_Daily,link_ctr,decimal,to confirm,no,,pending_validation,Recompute from link_clicks/impressions; do not average
-fact_Ad_Daily,Ad_Daily,link_cpc,decimal,to confirm,no,,pending_validation,Recompute from spend/link_clicks
-fact_Ad_Daily,Ad_Daily,cpm,decimal,to confirm,no,,pending_validation,Recompute from spend*1000/impressions
-fact_Ad_Daily,Ad_Daily,results,whole number (nullable),to confirm,no,,pending_validation,Meta-defined; meaning depends on result_type/objective
-fact_Ad_Daily,Ad_Daily,result_type,text,to confirm,no,,pending_validation,
-fact_Ad_Daily,Ad_Daily,cost_per_result,decimal,to confirm,no,,pending_validation,Recompute; only comparable within one result_type
-fact_Ad_Daily,Ad_Daily,video_plays,whole number (nullable),to confirm,no,,pending_validation,
-fact_Ad_Daily,Ad_Daily,thruplays,whole number (nullable),to confirm,no,,pending_validation,
-fact_Ad_Daily,Ad_Daily,video_plays_3s,whole number (nullable),to confirm,no,,pending_validation,
-fact_Ad_Daily,Ad_Daily,reporting_currency,text,to confirm,no,,pending_validation,Validate against pReportingCurrency
-fact_Ad_Daily,Ad_Daily,account_id,text,yes,no,,pending_validation,Validate against pAccountId
-fact_Placement,Placement,report_date,date,yes,yes,,pending_validation,
-fact_Placement,Placement,campaign_id,text,yes,no,,pending_validation,
-fact_Placement,Placement,adset_id,text,yes,no,,pending_validation,
-fact_Placement,Placement,ad_id,text,yes,yes,,pending_validation,
-fact_Placement,Placement,publisher_platform,text,yes,yes,,pending_validation,
-fact_Placement,Placement,platform_position,text,yes,yes,,pending_validation,
-fact_Placement,Placement,device_platform,text,yes,yes,,pending_validation,
-fact_Placement,Placement,amount_spent,decimal,yes,no,,pending_validation,
-fact_Placement,Placement,impressions,whole number (nullable),to confirm,no,,pending_validation,
-fact_Placement,Placement,reach,whole number (nullable),to confirm,no,,pending_validation,NON-ADDITIVE: never sum across dates/entities
-fact_Placement,Placement,link_clicks,whole number (nullable),to confirm,no,,pending_validation,
-fact_Placement,Placement,outbound_clicks,whole number (nullable),to confirm,no,,pending_validation,
-fact_Placement,Placement,results,whole number (nullable),to confirm,no,,pending_validation,Meta-defined; meaning depends on result_type/objective
-fact_Placement,Placement,result_type,text,to confirm,no,,pending_validation,
-fact_Placement,Placement,reporting_currency,text,to confirm,no,,pending_validation,Validate against pReportingCurrency
-fact_Placement,Placement,account_id,text,yes,no,,pending_validation,Validate against pAccountId
-fact_Demographics,Demographics,report_date,date,yes,yes,,pending_validation,
-fact_Demographics,Demographics,campaign_id,text,yes,no,,pending_validation,
-fact_Demographics,Demographics,adset_id,text,yes,no,,pending_validation,
-fact_Demographics,Demographics,ad_id,text,yes,yes,,pending_validation,
-fact_Demographics,Demographics,age_range,text,yes,yes,,pending_validation,
-fact_Demographics,Demographics,gender,text,yes,yes,,pending_validation,
-fact_Demographics,Demographics,amount_spent,decimal,yes,no,,pending_validation,
-fact_Demographics,Demographics,impressions,whole number (nullable),to confirm,no,,pending_validation,
-fact_Demographics,Demographics,reach,whole number (nullable),to confirm,no,,pending_validation,NON-ADDITIVE: never sum across dates/entities
-fact_Demographics,Demographics,link_clicks,whole number (nullable),to confirm,no,,pending_validation,
-fact_Demographics,Demographics,outbound_clicks,whole number (nullable),to confirm,no,,pending_validation,
-fact_Demographics,Demographics,results,whole number (nullable),to confirm,no,,pending_validation,Meta-defined; meaning depends on result_type/objective
-fact_Demographics,Demographics,result_type,text,to confirm,no,,pending_validation,
-fact_Demographics,Demographics,reporting_currency,text,to confirm,no,,pending_validation,Validate against pReportingCurrency
-fact_Demographics,Demographics,account_id,text,yes,no,,pending_validation,Validate against pAccountId
-fact_Geography,Geography,report_date,date,yes,yes,,pending_validation,
-fact_Geography,Geography,campaign_id,text,yes,no,,pending_validation,
-fact_Geography,Geography,adset_id,text,yes,no,,pending_validation,
-fact_Geography,Geography,ad_id,text,yes,yes,,pending_validation,
-fact_Geography,Geography,country,text,yes,yes,,pending_validation,
-fact_Geography,Geography,region,text,yes,yes,,pending_validation,
-fact_Geography,Geography,dma,text,yes,yes,,pending_validation,
-fact_Geography,Geography,amount_spent,decimal,yes,no,,pending_validation,
-fact_Geography,Geography,impressions,whole number (nullable),to confirm,no,,pending_validation,
-fact_Geography,Geography,reach,whole number (nullable),to confirm,no,,pending_validation,NON-ADDITIVE: never sum across dates/entities
-fact_Geography,Geography,link_clicks,whole number (nullable),to confirm,no,,pending_validation,
-fact_Geography,Geography,outbound_clicks,whole number (nullable),to confirm,no,,pending_validation,
-fact_Geography,Geography,results,whole number (nullable),to confirm,no,,pending_validation,Meta-defined; meaning depends on result_type/objective
-fact_Geography,Geography,result_type,text,to confirm,no,,pending_validation,
-fact_Geography,Geography,reporting_currency,text,to confirm,no,,pending_validation,Validate against pReportingCurrency
-fact_Geography,Geography,account_id,text,yes,no,,pending_validation,Validate against pAccountId
-fact_Actions,Actions,report_date,date,yes,yes,,pending_validation,
-fact_Actions,Actions,campaign_id,text,yes,no,,pending_validation,
-fact_Actions,Actions,adset_id,text,yes,no,,pending_validation,
-fact_Actions,Actions,ad_id,text,yes,yes,,pending_validation,
-fact_Actions,Actions,action_type,text,yes,yes,,pending_validation,Raw string preserved; map via Objective_Action_Map
-fact_Actions,Actions,action_value,decimal,to confirm,no,,pending_validation,
-fact_Actions,Actions,action_attribution_window,text,yes,yes,,pending_validation,
-fact_Actions,Actions,conversion_value,decimal,to confirm,no,,pending_validation,
-fact_Actions,Actions,conversion_value_currency,text,to confirm,no,,pending_validation,
-fact_Actions,Actions,reporting_currency,text,to confirm,no,,pending_validation,Validate against pReportingCurrency
-fact_Actions,Actions,account_id,text,yes,no,,pending_validation,Validate against pAccountId
+fact_Campaign_Daily,Campaign_Daily,report_date,date,yes,yes,,no_sample,
+fact_Campaign_Daily,Campaign_Daily,campaign_id,text,yes,yes,,no_sample,
+fact_Campaign_Daily,Campaign_Daily,campaign_name,text,to confirm,no,,no_sample,
+fact_Campaign_Daily,Campaign_Daily,objective,text,to confirm,no,,no_sample,
+fact_Campaign_Daily,Campaign_Daily,buying_type,text,to confirm,no,,no_sample,
+fact_Campaign_Daily,Campaign_Daily,campaign_status,text,to confirm,no,,no_sample,
+fact_Campaign_Daily,Campaign_Daily,delivery_status,text,to confirm,no,,no_sample,
+fact_Campaign_Daily,Campaign_Daily,daily_budget,decimal,to confirm,no,,no_sample,
+fact_Campaign_Daily,Campaign_Daily,lifetime_budget,decimal,to confirm,no,,no_sample,
+fact_Campaign_Daily,Campaign_Daily,amount_spent,decimal,yes,no,,no_sample,
+fact_Campaign_Daily,Campaign_Daily,impressions,whole number (nullable),to confirm,no,,no_sample,
+fact_Campaign_Daily,Campaign_Daily,reach,whole number (nullable),to confirm,no,,no_sample,NON-ADDITIVE: never sum across dates/entities
+fact_Campaign_Daily,Campaign_Daily,frequency,decimal,to confirm,no,,no_sample,NON-ADDITIVE: recompute impressions/reach at matching scope
+fact_Campaign_Daily,Campaign_Daily,clicks_all,whole number (nullable),to confirm,no,,no_sample,
+fact_Campaign_Daily,Campaign_Daily,link_clicks,whole number (nullable),to confirm,no,,no_sample,
+fact_Campaign_Daily,Campaign_Daily,outbound_clicks,whole number (nullable),to confirm,no,,no_sample,
+fact_Campaign_Daily,Campaign_Daily,landing_page_views,whole number (nullable),to confirm,no,,no_sample,
+fact_Campaign_Daily,Campaign_Daily,link_ctr,decimal,to confirm,no,,no_sample,Recompute from link_clicks/impressions; do not average
+fact_Campaign_Daily,Campaign_Daily,link_cpc,decimal,to confirm,no,,no_sample,Recompute from spend/link_clicks
+fact_Campaign_Daily,Campaign_Daily,cpm,decimal,to confirm,no,,no_sample,Recompute from spend*1000/impressions
+fact_Campaign_Daily,Campaign_Daily,results,whole number (nullable),to confirm,no,,no_sample,Meta-defined; meaning depends on result_type/objective
+fact_Campaign_Daily,Campaign_Daily,result_type,text,to confirm,no,,no_sample,
+fact_Campaign_Daily,Campaign_Daily,cost_per_result,decimal,to confirm,no,,no_sample,Recompute; only comparable within one result_type
+fact_Campaign_Daily,Campaign_Daily,reporting_currency,text,to confirm,no,,no_sample,Validate against pReportingCurrency
+fact_Campaign_Daily,Campaign_Daily,account_id,text,yes,no,,no_sample,Validate against pAccountId
+fact_AdSet_Daily,AdSet_Daily,report_date,date,yes,yes,,no_sample,
+fact_AdSet_Daily,AdSet_Daily,campaign_id,text,yes,no,,no_sample,
+fact_AdSet_Daily,AdSet_Daily,campaign_name,text,to confirm,no,,no_sample,
+fact_AdSet_Daily,AdSet_Daily,adset_id,text,yes,yes,,no_sample,
+fact_AdSet_Daily,AdSet_Daily,adset_name,text,to confirm,no,,no_sample,
+fact_AdSet_Daily,AdSet_Daily,optimization_goal,text,to confirm,no,,no_sample,
+fact_AdSet_Daily,AdSet_Daily,billing_event,text,to confirm,no,,no_sample,
+fact_AdSet_Daily,AdSet_Daily,adset_status,text,to confirm,no,,no_sample,
+fact_AdSet_Daily,AdSet_Daily,delivery_status,text,to confirm,no,,no_sample,
+fact_AdSet_Daily,AdSet_Daily,daily_budget,decimal,to confirm,no,,no_sample,
+fact_AdSet_Daily,AdSet_Daily,lifetime_budget,decimal,to confirm,no,,no_sample,
+fact_AdSet_Daily,AdSet_Daily,amount_spent,decimal,yes,no,,no_sample,
+fact_AdSet_Daily,AdSet_Daily,impressions,whole number (nullable),to confirm,no,,no_sample,
+fact_AdSet_Daily,AdSet_Daily,reach,whole number (nullable),to confirm,no,,no_sample,NON-ADDITIVE: never sum across dates/entities
+fact_AdSet_Daily,AdSet_Daily,frequency,decimal,to confirm,no,,no_sample,NON-ADDITIVE: recompute impressions/reach at matching scope
+fact_AdSet_Daily,AdSet_Daily,link_clicks,whole number (nullable),to confirm,no,,no_sample,
+fact_AdSet_Daily,AdSet_Daily,outbound_clicks,whole number (nullable),to confirm,no,,no_sample,
+fact_AdSet_Daily,AdSet_Daily,landing_page_views,whole number (nullable),to confirm,no,,no_sample,
+fact_AdSet_Daily,AdSet_Daily,link_ctr,decimal,to confirm,no,,no_sample,Recompute from link_clicks/impressions; do not average
+fact_AdSet_Daily,AdSet_Daily,link_cpc,decimal,to confirm,no,,no_sample,Recompute from spend/link_clicks
+fact_AdSet_Daily,AdSet_Daily,cpm,decimal,to confirm,no,,no_sample,Recompute from spend*1000/impressions
+fact_AdSet_Daily,AdSet_Daily,results,whole number (nullable),to confirm,no,,no_sample,Meta-defined; meaning depends on result_type/objective
+fact_AdSet_Daily,AdSet_Daily,result_type,text,to confirm,no,,no_sample,
+fact_AdSet_Daily,AdSet_Daily,cost_per_result,decimal,to confirm,no,,no_sample,Recompute; only comparable within one result_type
+fact_AdSet_Daily,AdSet_Daily,reporting_currency,text,to confirm,no,,no_sample,Validate against pReportingCurrency
+fact_AdSet_Daily,AdSet_Daily,account_id,text,yes,no,,no_sample,Validate against pAccountId
+fact_Ad_Daily,Ad_Daily,report_date,date,yes,yes,Reporting starts,confirmed,'Reporting ends' always equals starts (daily grain confirmed); validate then drop
+fact_Ad_Daily,Ad_Daily,campaign_id,text,yes,no,Campaign ID,confirmed,
+fact_Ad_Daily,Ad_Daily,campaign_name,text,to confirm,no,Campaign name,confirmed,
+fact_Ad_Daily,Ad_Daily,adset_id,text,yes,no,Ad set ID,confirmed,
+fact_Ad_Daily,Ad_Daily,adset_name,text,to confirm,no,Ad set name,confirmed,
+fact_Ad_Daily,Ad_Daily,ad_id,text,yes,yes,Ad ID,confirmed,
+fact_Ad_Daily,Ad_Daily,ad_name,text,to confirm,no,Ad name,confirmed,
+fact_Ad_Daily,Ad_Daily,creative_id,text,to confirm,no,,not_in_export,Not in export -> manual ad_id->creative_id map in Ad_Master (spec 14.1)
+fact_Ad_Daily,Ad_Daily,ad_status,text,to confirm,no,,not_in_export,
+fact_Ad_Daily,Ad_Daily,delivery_status,text,to confirm,no,Ad delivery,confirmed,Single 'Ad delivery' field (active/inactive/not_delivering/rejected/recently_rejected); no separate entity status
+fact_Ad_Daily,Ad_Daily,amount_spent,decimal,yes,no,Amount spent (INR),confirmed,
+fact_Ad_Daily,Ad_Daily,impressions,whole number (nullable),to confirm,no,Impressions,confirmed,
+fact_Ad_Daily,Ad_Daily,reach,whole number (nullable),to confirm,no,Reach,confirmed,NON-ADDITIVE: never sum across dates/entities
+fact_Ad_Daily,Ad_Daily,frequency,decimal,to confirm,no,Frequency,confirmed,NON-ADDITIVE: recompute impressions/reach at matching scope
+fact_Ad_Daily,Ad_Daily,clicks_all,whole number (nullable),to confirm,no,Clicks (all),confirmed,
+fact_Ad_Daily,Ad_Daily,link_clicks,whole number (nullable),to confirm,no,Link clicks,confirmed,
+fact_Ad_Daily,Ad_Daily,outbound_clicks,whole number (nullable),to confirm,no,,not_in_export,Not in export; add column in Ads Manager if wanted (unverified)
+fact_Ad_Daily,Ad_Daily,landing_page_views,whole number (nullable),to confirm,no,Landing page views,confirmed,
+fact_Ad_Daily,Ad_Daily,link_ctr,decimal,to confirm,no,CTR (link click-through rate),confirmed,Recompute from link_clicks/impressions; do not average
+fact_Ad_Daily,Ad_Daily,link_cpc,decimal,to confirm,no,CPC (cost per link click) (INR),confirmed,Recompute from spend/link_clicks
+fact_Ad_Daily,Ad_Daily,cpm,decimal,to confirm,no,"CPM (cost per 1,000 impressions) (INR)",confirmed,Recompute from spend*1000/impressions
+fact_Ad_Daily,Ad_Daily,results,whole number (nullable),to confirm,no,Results,confirmed,Blank (not zero) when no result; meaning depends on result_type
+fact_Ad_Daily,Ad_Daily,result_type,text,to confirm,no,Result indicator,confirmed,"Values seen: reach, actions:link_click, actions:omni_landing_page_view, actions:post_interaction_gross, actions:offsite_conversion.fb_pixel_purchase, video_thruplay_watched_actions, page_visit_view, profile_visit_view. Blank on zero-result rows"
+fact_Ad_Daily,Ad_Daily,cost_per_result,decimal,to confirm,no,Cost per results,confirmed,Recompute; only comparable within one result_type
+fact_Ad_Daily,Ad_Daily,video_plays,whole number (nullable),to confirm,no,Video plays,confirmed,
+fact_Ad_Daily,Ad_Daily,thruplays,whole number (nullable),to confirm,no,15-second ThruPlays,confirmed,
+fact_Ad_Daily,Ad_Daily,video_plays_3s,whole number (nullable),to confirm,no,3-second video plays,confirmed,
+fact_Ad_Daily,Ad_Daily,reporting_currency,text,to confirm,no,(parsed from header),derived,Not a column. Embedded in header text '(INR)'; parse from header and validate against pReportingCurrency
+fact_Ad_Daily,Ad_Daily,account_id,text,yes,no,,not_in_export,Not in export -> take from pAccountId + Export_Metadata
+fact_Placement,Placement,report_date,date,yes,yes,Reporting starts,confirmed,'Reporting ends' always equals starts (daily grain confirmed); validate then drop
+fact_Placement,Placement,campaign_id,text,yes,no,Campaign ID,confirmed,
+fact_Placement,Placement,adset_id,text,yes,no,Ad set ID,confirmed,
+fact_Placement,Placement,ad_id,text,yes,yes,Ad ID,confirmed,
+fact_Placement,Placement,publisher_platform,text,yes,yes,Platform,confirmed,
+fact_Placement,Placement,platform_position,text,yes,yes,Placement,confirmed,
+fact_Placement,Placement,device_platform,text,yes,yes,Device platform,confirmed,
+fact_Placement,Placement,amount_spent,decimal,yes,no,Amount spent (INR),confirmed,
+fact_Placement,Placement,impressions,whole number (nullable),to confirm,no,Impressions,confirmed,
+fact_Placement,Placement,reach,whole number (nullable),to confirm,no,Reach,confirmed,NON-ADDITIVE: never sum across dates/entities
+fact_Placement,Placement,link_clicks,whole number (nullable),to confirm,no,Link clicks,confirmed,
+fact_Placement,Placement,outbound_clicks,whole number (nullable),to confirm,no,,not_in_export,Not in export; add column in Ads Manager if wanted (unverified)
+fact_Placement,Placement,results,whole number (nullable),to confirm,no,Results,confirmed,Blank (not zero) when no result; meaning depends on result_type
+fact_Placement,Placement,result_type,text,to confirm,no,Result indicator,confirmed,"Values seen: reach, actions:link_click, actions:omni_landing_page_view, actions:post_interaction_gross, actions:offsite_conversion.fb_pixel_purchase, video_thruplay_watched_actions, page_visit_view, profile_visit_view. Blank on zero-result rows"
+fact_Placement,Placement,reporting_currency,text,to confirm,no,(parsed from header),derived,Not a column. Embedded in header text '(INR)'; parse from header and validate against pReportingCurrency
+fact_Placement,Placement,account_id,text,yes,no,,not_in_export,Not in export -> take from pAccountId + Export_Metadata
+fact_Demographics,Demographics,report_date,date,yes,yes,Reporting starts,confirmed,'Reporting ends' always equals starts (daily grain confirmed); validate then drop
+fact_Demographics,Demographics,campaign_id,text,yes,no,Campaign ID,confirmed,
+fact_Demographics,Demographics,adset_id,text,yes,no,Ad set ID,confirmed,
+fact_Demographics,Demographics,ad_id,text,yes,yes,Ad ID,confirmed,
+fact_Demographics,Demographics,age_range,text,yes,yes,Age,confirmed,
+fact_Demographics,Demographics,gender,text,yes,yes,Gender,confirmed,
+fact_Demographics,Demographics,amount_spent,decimal,yes,no,Amount spent (INR),confirmed,
+fact_Demographics,Demographics,impressions,whole number (nullable),to confirm,no,Impressions,confirmed,
+fact_Demographics,Demographics,reach,whole number (nullable),to confirm,no,Reach,confirmed,NON-ADDITIVE: never sum across dates/entities
+fact_Demographics,Demographics,link_clicks,whole number (nullable),to confirm,no,Link clicks,confirmed,
+fact_Demographics,Demographics,outbound_clicks,whole number (nullable),to confirm,no,,not_in_export,Not in export; add column in Ads Manager if wanted (unverified)
+fact_Demographics,Demographics,results,whole number (nullable),to confirm,no,Results,confirmed,Blank (not zero) when no result; meaning depends on result_type
+fact_Demographics,Demographics,result_type,text,to confirm,no,Result indicator,confirmed,"Values seen: reach, actions:link_click, actions:omni_landing_page_view, actions:post_interaction_gross, actions:offsite_conversion.fb_pixel_purchase, video_thruplay_watched_actions, page_visit_view, profile_visit_view. Blank on zero-result rows"
+fact_Demographics,Demographics,reporting_currency,text,to confirm,no,(parsed from header),derived,Not a column. Embedded in header text '(INR)'; parse from header and validate against pReportingCurrency
+fact_Demographics,Demographics,account_id,text,yes,no,,not_in_export,Not in export -> take from pAccountId + Export_Metadata
+fact_Geography,Geography,report_date,date,yes,yes,Reporting starts,confirmed,'Reporting ends' always equals starts (daily grain confirmed); validate then drop
+fact_Geography,Geography,campaign_id,text,yes,no,Campaign ID,confirmed,
+fact_Geography,Geography,adset_id,text,yes,no,Ad set ID,confirmed,
+fact_Geography,Geography,ad_id,text,yes,yes,Ad ID,confirmed,
+fact_Geography,Geography,country,text,yes,yes,Country,confirmed,
+fact_Geography,Geography,region,text,yes,yes,,not_in_export,
+fact_Geography,Geography,dma,text,yes,yes,,not_in_export,
+fact_Geography,Geography,amount_spent,decimal,yes,no,Amount spent (INR),confirmed,
+fact_Geography,Geography,impressions,whole number (nullable),to confirm,no,Impressions,confirmed,
+fact_Geography,Geography,reach,whole number (nullable),to confirm,no,Reach,confirmed,NON-ADDITIVE: never sum across dates/entities
+fact_Geography,Geography,link_clicks,whole number (nullable),to confirm,no,Link clicks,confirmed,
+fact_Geography,Geography,outbound_clicks,whole number (nullable),to confirm,no,,not_in_export,Not in export; add column in Ads Manager if wanted (unverified)
+fact_Geography,Geography,results,whole number (nullable),to confirm,no,Results,confirmed,Blank (not zero) when no result; meaning depends on result_type
+fact_Geography,Geography,result_type,text,to confirm,no,Result indicator,confirmed,"Values seen: reach, actions:link_click, actions:omni_landing_page_view, actions:post_interaction_gross, actions:offsite_conversion.fb_pixel_purchase, video_thruplay_watched_actions, page_visit_view, profile_visit_view. Blank on zero-result rows"
+fact_Geography,Geography,reporting_currency,text,to confirm,no,(parsed from header),derived,Not a column. Embedded in header text '(INR)'; parse from header and validate against pReportingCurrency
+fact_Geography,Geography,account_id,text,yes,no,,not_in_export,Not in export -> take from pAccountId + Export_Metadata
+fact_Actions,Actions,report_date,date,yes,yes,,no_sample,
+fact_Actions,Actions,campaign_id,text,yes,no,,no_sample,
+fact_Actions,Actions,adset_id,text,yes,no,,no_sample,
+fact_Actions,Actions,ad_id,text,yes,yes,,no_sample,
+fact_Actions,Actions,action_type,text,yes,yes,,no_sample,Raw string preserved; map via Objective_Action_Map
+fact_Actions,Actions,action_value,decimal,to confirm,no,,no_sample,
+fact_Actions,Actions,action_attribution_window,text,yes,yes,,no_sample,
+fact_Actions,Actions,conversion_value,decimal,to confirm,no,,no_sample,
+fact_Actions,Actions,conversion_value_currency,text,to confirm,no,,no_sample,
+fact_Actions,Actions,reporting_currency,text,to confirm,no,,no_sample,Validate against pReportingCurrency
+fact_Actions,Actions,account_id,text,yes,no,,no_sample,Validate against pAccountId
+fact_Ad_Daily,Ad_Daily,attribution_setting,text,no,no,Attribution setting,confirmed,"Per ad set, varies across ad sets (4 values). Must be a dimension; NOT a file-level setting"
+fact_Ad_Daily,Ad_Daily,adset_budget,decimal,no,no,Ad set budget,confirmed,
+fact_Ad_Daily,Ad_Daily,adset_budget_type,text,no,no,Ad set budget type,confirmed,Daily|Lifetime
+fact_Ad_Daily,Ad_Daily,bid,decimal,no,no,Bid,confirmed,
+fact_Ad_Daily,Ad_Daily,bid_type,text,no,no,Bid type,confirmed,Constant ABSOLUTE_OCPM in sample
+fact_Ad_Daily,Ad_Daily,post_engagements,whole number (nullable),no,no,Post engagements,confirmed,
+fact_Ad_Daily,Ad_Daily,interactions,whole number (nullable),no,no,Interactions,confirmed,
+fact_Ad_Daily,Ad_Daily,purchases,whole number (nullable),no,no,Purchases,confirmed,Overlaps with Website purchases/Meta purchases; pick one definition
+fact_Ad_Daily,Ad_Daily,purchases_value,decimal,no,no,Purchases conversion value,confirmed,ROAS source
+fact_Ad_Daily,Ad_Daily,adds_to_cart,whole number (nullable),no,no,Adds to cart,confirmed,
+fact_Ad_Daily,Ad_Daily,adds_to_cart_value,decimal,no,no,Adds to cart conversion value,confirmed,
+fact_Ad_Daily,Ad_Daily,checkouts_initiated,whole number (nullable),no,no,Checkouts initiated,confirmed,
+fact_Ad_Daily,Ad_Daily,checkouts_initiated_value,decimal,no,no,Checkouts initiated conversion value,confirmed,
+fact_Ad_Daily,Ad_Daily,website_purchases,whole number (nullable),no,no,Website purchases,confirmed,
+fact_Ad_Daily,Ad_Daily,website_purchases_value,decimal,no,no,Website purchases conversion value,confirmed,
+fact_Ad_Daily,Ad_Daily,video_plays_25_50_75_95_100,whole number (nullable),no,no,Video plays at 25%/50%/75%/95%/100%,confirmed,
+fact_Ad_Daily,Ad_Daily,url_tags,text,no,no,url_tags,confirmed,Empty in sample
+fact_Placement,Placement,attribution_setting,text,no,no,Attribution setting,confirmed,"Per ad set, varies across ad sets (4 values). Must be a dimension; NOT a file-level setting"
+fact_Placement,Placement,adset_budget,decimal,no,no,Ad set budget,confirmed,
+fact_Placement,Placement,adset_budget_type,text,no,no,Ad set budget type,confirmed,Daily|Lifetime
+fact_Placement,Placement,bid,decimal,no,no,Bid,confirmed,
+fact_Placement,Placement,bid_type,text,no,no,Bid type,confirmed,Constant ABSOLUTE_OCPM in sample
+fact_Placement,Placement,post_engagements,whole number (nullable),no,no,Post engagements,confirmed,
+fact_Placement,Placement,interactions,whole number (nullable),no,no,Interactions,confirmed,
+fact_Placement,Placement,purchases,whole number (nullable),no,no,Purchases,confirmed,Overlaps with Website purchases/Meta purchases; pick one definition
+fact_Placement,Placement,purchases_value,decimal,no,no,Purchases conversion value,confirmed,ROAS source
+fact_Placement,Placement,adds_to_cart,whole number (nullable),no,no,Adds to cart,confirmed,
+fact_Placement,Placement,adds_to_cart_value,decimal,no,no,Adds to cart conversion value,confirmed,
+fact_Placement,Placement,checkouts_initiated,whole number (nullable),no,no,Checkouts initiated,confirmed,
+fact_Placement,Placement,checkouts_initiated_value,decimal,no,no,Checkouts initiated conversion value,confirmed,
+fact_Placement,Placement,website_purchases,whole number (nullable),no,no,Website purchases,confirmed,
+fact_Placement,Placement,website_purchases_value,decimal,no,no,Website purchases conversion value,confirmed,
+fact_Placement,Placement,video_plays_25_50_75_95_100,whole number (nullable),no,no,Video plays at 25%/50%/75%/95%/100%,confirmed,
+fact_Placement,Placement,url_tags,text,no,no,url_tags,confirmed,Empty in sample
+fact_Demographics,Demographics,attribution_setting,text,no,no,Attribution setting,confirmed,"Per ad set, varies across ad sets (4 values). Must be a dimension; NOT a file-level setting"
+fact_Demographics,Demographics,adset_budget,decimal,no,no,Ad set budget,confirmed,
+fact_Demographics,Demographics,adset_budget_type,text,no,no,Ad set budget type,confirmed,Daily|Lifetime
+fact_Demographics,Demographics,bid,decimal,no,no,Bid,confirmed,
+fact_Demographics,Demographics,bid_type,text,no,no,Bid type,confirmed,Constant ABSOLUTE_OCPM in sample
+fact_Demographics,Demographics,post_engagements,whole number (nullable),no,no,Post engagements,confirmed,
+fact_Demographics,Demographics,interactions,whole number (nullable),no,no,Interactions,confirmed,
+fact_Demographics,Demographics,purchases,whole number (nullable),no,no,Purchases,confirmed,Overlaps with Website purchases/Meta purchases; pick one definition
+fact_Demographics,Demographics,purchases_value,decimal,no,no,Purchases conversion value,confirmed,ROAS source
+fact_Demographics,Demographics,adds_to_cart,whole number (nullable),no,no,Adds to cart,confirmed,
+fact_Demographics,Demographics,adds_to_cart_value,decimal,no,no,Adds to cart conversion value,confirmed,
+fact_Demographics,Demographics,checkouts_initiated,whole number (nullable),no,no,Checkouts initiated,confirmed,
+fact_Demographics,Demographics,checkouts_initiated_value,decimal,no,no,Checkouts initiated conversion value,confirmed,
+fact_Demographics,Demographics,website_purchases,whole number (nullable),no,no,Website purchases,confirmed,
+fact_Demographics,Demographics,website_purchases_value,decimal,no,no,Website purchases conversion value,confirmed,
+fact_Demographics,Demographics,video_plays_25_50_75_95_100,whole number (nullable),no,no,Video plays at 25%/50%/75%/95%/100%,confirmed,
+fact_Demographics,Demographics,url_tags,text,no,no,url_tags,confirmed,Empty in sample
+fact_Geography,Geography,attribution_setting,text,no,no,Attribution setting,confirmed,"Per ad set, varies across ad sets (4 values). Must be a dimension; NOT a file-level setting"
+fact_Geography,Geography,adset_budget,decimal,no,no,Ad set budget,confirmed,
+fact_Geography,Geography,adset_budget_type,text,no,no,Ad set budget type,confirmed,Daily|Lifetime
+fact_Geography,Geography,bid,decimal,no,no,Bid,confirmed,
+fact_Geography,Geography,bid_type,text,no,no,Bid type,confirmed,Constant ABSOLUTE_OCPM in sample
+fact_Geography,Geography,post_engagements,whole number (nullable),no,no,Post engagements,confirmed,
+fact_Geography,Geography,interactions,whole number (nullable),no,no,Interactions,confirmed,
+fact_Geography,Geography,purchases,whole number (nullable),no,no,Purchases,confirmed,Overlaps with Website purchases/Meta purchases; pick one definition
+fact_Geography,Geography,purchases_value,decimal,no,no,Purchases conversion value,confirmed,ROAS source
+fact_Geography,Geography,adds_to_cart,whole number (nullable),no,no,Adds to cart,confirmed,
+fact_Geography,Geography,adds_to_cart_value,decimal,no,no,Adds to cart conversion value,confirmed,
+fact_Geography,Geography,checkouts_initiated,whole number (nullable),no,no,Checkouts initiated,confirmed,
+fact_Geography,Geography,checkouts_initiated_value,decimal,no,no,Checkouts initiated conversion value,confirmed,
+fact_Geography,Geography,website_purchases,whole number (nullable),no,no,Website purchases,confirmed,
+fact_Geography,Geography,website_purchases_value,decimal,no,no,Website purchases conversion value,confirmed,
+fact_Geography,Geography,video_plays_25_50_75_95_100,whole number (nullable),no,no,Video plays at 25%/50%/75%/95%/100%,confirmed,
+fact_Geography,Geography,url_tags,text,no,no,url_tags,confirmed,Empty in sample

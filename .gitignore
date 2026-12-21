@@ -3,6 +3,13 @@ data/raw/
 META_ADS_ANALYTICS/
 data/real_exports/
 
+# Any CSV/Excel is private by default. Only templates and synthetic samples are allowed.
+*.csv
+*.xlsx
+*.xls
+!data/templates/*.csv
+!data/sample_data/*.csv
+
 # Local configuration / secrets
 .env
 *.secret
